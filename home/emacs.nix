@@ -2,7 +2,7 @@
 {
   programs.emacs = {
     enable = true;
-    package = pkgs.emacsMacport;
+    package = pkgs.emacs-macport;
 
     extraPackages = epkgs: with epkgs; [
       evil
