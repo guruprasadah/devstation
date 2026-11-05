@@ -45,10 +45,24 @@
       {
         mode = "n";
         key = "<leader>e";
-        action = ":Ex<CR>";
+        action = ":Oil<CR>";
         options = {
           silent = true;
-          desc = "Open netrw in current file's dir";
+          desc = "Open Oil in current file's dir";
+        };
+      }
+      {
+        mode = "n";
+        key = "<leader>d";
+        action = "\"_d";
+      }
+      {
+        mode = "n";
+        key = "\\";
+        action = ":bn<CR>";
+        options = {
+          silent = true;
+          desc = "Cycle buffer";
         };
       }
     ];
@@ -81,6 +95,10 @@
       };
 
       bullets.enable = true;
+
+      oil.enable = true;
+
+      which-key.enable = true;
     };
 
     diagnostic = {
@@ -95,6 +113,7 @@
       servers = {
         nixd.enable = true;
         pyright.enable = true;
+        rust-analyzer.enable = true;
       };
       onAttach = ''
       if client.supports_method("textDocument/inlayHint") then

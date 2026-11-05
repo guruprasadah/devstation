@@ -9,6 +9,7 @@
     ../home/stylix.nix
     ../home/pandoc.nix
     ../home/ghostty.nix
+    ../home/emacs.nix
   ];
 
   home.username = "guruprasadah";
@@ -18,6 +19,9 @@
                     pkgs.htop
                     pkgs.nodejs
                     pkgs.pnpm
+                    pkgs.rustc
+                    pkgs.cargo
+                    pkgs.fastfetch
                   ];
   home.sessionVariables = {
     PNPM_HOME = "$HOME/.local/share/pnpm";

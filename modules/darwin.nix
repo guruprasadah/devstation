@@ -23,6 +23,8 @@
     enable = true;
     brews = [
       "cloudflared"
+      "esptool"
+      "nvc"
     ];
     onActivation = {
       autoUpdate = true;
