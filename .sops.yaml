@@ -1,0 +1,8 @@
+keys:
+  - &itsaunixsystem age1gn9kexgwcflk9j0zd8n5hrc0468knhqump07cdh2vuzgw76ffatsffjxhk
+
+creation_rules:
+  - path_regex: secrets/[^/]+\.yaml$
+    key_groups:
+      - age:
+          - *itsaunixsystem
