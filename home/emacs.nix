@@ -2,7 +2,7 @@
 {
   programs.emacs = {
     enable = true;
-    package = pkgs.emacs-macport;
+    package = if pkgs.stdenv.isDarwin then pkgs.emacs-macport else pkgs.emacs;
 
     extraPackages = epkgs: with epkgs; [
       evil

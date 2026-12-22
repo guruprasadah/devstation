@@ -1,4 +1,4 @@
-{ self, inputs, pkgs, constants, ... }:
+{ self, inputs, constants, ... }:
 {
   imports = [
     ../modules/nixpkgs.nix
@@ -7,8 +7,15 @@
   ];
   home-manager.useGlobalPkgs = true;
   home-manager.useUserPackages = true;
-  home-manager.extraSpecialArgs = { inherit inputs; inherit pkgs; inherit constants; };
-  home-manager.users.${constants.username} = ../modules/home-manager.nix;
+  home-manager.extraSpecialArgs = { inherit inputs constants; };
+  home-manager.users.${constants.username} = {
+    imports = [
+      ../home/shared.nix
+      ../home/desktop.nix
+      ../home/security.nix
+    ];
+  };
+
   system.configurationRevision =
     self.rev or self.dirtyRev or null;
   nixpkgs.hostPlatform = "aarch64-darwin";
