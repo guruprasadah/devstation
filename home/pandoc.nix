@@ -8,9 +8,6 @@
     };
   };
   home.packages = with pkgs; [
-    (texlive.combine {
-      inherit (texlive) scheme-medium xetex;
-      # Add other texlive packages here if needed, e.g., fontspec, collection-fontsrecommended
-    })
+    (texliveMedium.withPackages (ps: [ ps.xetex ]))
   ];
 }
