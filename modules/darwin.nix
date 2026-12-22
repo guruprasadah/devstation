@@ -1,5 +1,8 @@
 { pkgs, config, constants, ... }:
 
+let
+  wallpaper = ../home/wallpapers/jesse_pinkman_sunset.jpg;
+in
 {
   environment.systemPackages = [
     pkgs.zsh
@@ -38,18 +41,18 @@
     "flakes"
   ];
 
-  users.users.guruprasadah = {
-    home = "/Users/guruprasadah";
+  users.users.${constants.username} = {
+    home = "/Users/${constants.username}";
     shell = pkgs.zsh;
   };
 
-  system.primaryUser = "guruprasadah";
+  system.primaryUser = constants.username;
 
   system.stateVersion = 6;
 
   system.activationScripts.postActivation.text = ''
     echo "Setting macOS wallpaper from Stylix..."
-    sudo -u ${constants.username} ${pkgs.desktoppr}/bin/desktoppr "${constants.wallpaper}"
+    sudo -u ${constants.username} ${pkgs.desktoppr}/bin/desktoppr "${wallpaper}"
   '';
 
 }

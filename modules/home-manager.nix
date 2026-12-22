@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, constants, ... }:
 
 {
   imports = [
@@ -12,8 +12,9 @@
     ../home/emacs.nix
   ];
 
-  home.username = "guruprasadah";
-  home.homeDirectory = "/Users/guruprasadah";
+  home.username = constants.username;
+  home.homeDirectory =
+    if pkgs.stdenv.isDarwin then "/Users/${constants.username}" else "/home/${constants.username}";
 
   home.packages = [ pkgs.ripgrep
                     pkgs.htop

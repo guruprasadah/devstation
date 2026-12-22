@@ -1,4 +1,4 @@
-{ inputs, constants, ... }:
+{ inputs, ... }:
 
 {
   imports = [
@@ -10,7 +10,7 @@
 
     overlays.enable = false;
 
-    image = constants.wallpaper;
+    image = ./wallpapers/jesse_pinkman_sunset.jpg;
     polarity = "dark";
   };
 }
