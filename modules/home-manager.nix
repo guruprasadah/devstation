@@ -20,8 +20,16 @@
                     pkgs.nodejs
                     pkgs.pnpm
                     pkgs.rustc
+                    pkgs.rust-analyzer
                     pkgs.cargo
                     pkgs.fastfetch
+                    pkgs.ffmpeg
+                    pkgs.nmap
+                    pkgs.mitmproxy
+                    pkgs.apktool
+                    pkgs.apksigner
+                    pkgs.yt-dlp
+                    pkgs.zsteg
                   ];
   home.sessionVariables = {
     PNPM_HOME = "$HOME/.local/share/pnpm";
