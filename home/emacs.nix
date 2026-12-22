@@ -6,6 +6,7 @@
 
     extraPackages = epkgs: with epkgs; [
       evil
+      treesit-grammars.with-all-grammars
     ];
 
     extraConfig = builtins.readFile ./init.el;
