@@ -8,6 +8,8 @@
   stylix = {
     enable = true;
 
+    overlays.enable = false;
+
     image = constants.wallpaper;
     polarity = "dark";
   };
