@@ -14,6 +14,7 @@
     imports = [
       ../home/shared.nix
       ../home/desktop.nix
+      ../home/chromium.nix
       ../home/security.nix
       ../home/stylix.nix
     ];
@@ -25,4 +26,6 @@
 
   networking.hostName = "moguro";
   system.stateVersion = "26.11";
+
+  
 }
