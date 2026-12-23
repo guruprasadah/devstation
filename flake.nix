@@ -24,7 +24,7 @@
     };
   };
 
-  outputs = inputs@{ self, nix-darwin, home-manager, ... }:
+  outputs = inputs@{ self, nixpkgs, nix-darwin, home-manager, ... }:
   let
     constants = import ./constants.nix;
     specialArgs = {
@@ -36,6 +36,14 @@
       modules = [
         ./hosts/itsaunixsystem.nix
         home-manager.darwinModules.home-manager
+      ];
+      inherit specialArgs;
+    };
+
+    nixosConfigurations."moguro" = nixpkgs.lib.nixosSystem {
+      modules = [
+        ./hosts/moguro.nix
+        home-manager.nixosModules.home-manager
       ];
       inherit specialArgs;
     };
