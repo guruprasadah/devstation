@@ -8,6 +8,7 @@
     git
     vim
     curl
+    cloudflared
   ];
 
   i18n.defaultLocale = "en_US.UTF-8";
