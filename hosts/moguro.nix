@@ -15,6 +15,7 @@
       ../home/shared.nix
       ../home/desktop.nix
       ../home/security.nix
+      ../home/stylix.nix
     ];
   };
 
