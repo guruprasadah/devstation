@@ -16,7 +16,7 @@
     imports = [
       ../home/shared.nix
       ../home/desktop.nix
-      ../home/chromium.nix
+      ../home/moguro.nix
       ../home/security.nix
       ../home/stylix.nix
     ];
