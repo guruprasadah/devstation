@@ -1,4 +1,4 @@
-{ pkgs, constants, ... }:
+{ lib, pkgs, constants, ... }:
 
 {
   boot.loader.systemd-boot.enable = true;
@@ -25,7 +25,7 @@
     optimise.automatic = true;
   };
 
-  networking.useDHCP = true;
+  networking.useDHCP = lib.mkDefault true;
   networking.firewall.enable = true;
 
   programs.zsh.enable = true;

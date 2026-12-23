@@ -3,6 +3,7 @@
   imports = [
     ../modules/nixpkgs.nix
     ../modules/nixos.nix
+    ../modules/nixos-desktop.nix
   ];
 
   home-manager.useGlobalPkgs = true;
@@ -11,6 +12,8 @@
   home-manager.users.${constants.username} = {
     imports = [
       ../home/shared.nix
+      ../home/desktop.nix
+      ../home/security.nix
     ];
   };
 

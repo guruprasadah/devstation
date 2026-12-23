@@ -12,6 +12,7 @@
     imports = [
       ../home/shared.nix
       ../home/desktop.nix
+      ../home/stylix.nix
       ../home/security.nix
     ];
   };
