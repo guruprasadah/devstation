@@ -16,6 +16,7 @@
     rust-analyzer
     cargo
     fastfetch
+    opencode
   ];
 
   home.sessionVariables = {
