@@ -4,7 +4,9 @@
     ../modules/nixpkgs.nix
     ../modules/nixos.nix
     ../modules/nixos-desktop.nix
+    ../modules/vaultwarden.nix
     ../hardware-configuration.nix
+    inputs.sops-nix.nixosModules.sops
   ];
 
   home-manager.useGlobalPkgs = true;
