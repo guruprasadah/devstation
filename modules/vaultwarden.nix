@@ -19,6 +19,10 @@
       ROCKET_PORT = 8222;
       SIGNUPS_ALLOWED = false;
       ENABLE_WEBSOCKET = true;
+      SMTP_HOST = "smtp.gmail.com";
+      SMTP_PORT = 587;
+      SMTP_SECURITY = "starttls";
+      SMTP_FROM_NAME = "Vaultwarden";
     };
   };
 

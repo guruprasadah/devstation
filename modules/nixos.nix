@@ -9,6 +9,8 @@
     vim
     curl
     cloudflared
+    sops
+    ssh-to-age
   ];
 
   i18n.defaultLocale = "en_US.UTF-8";
