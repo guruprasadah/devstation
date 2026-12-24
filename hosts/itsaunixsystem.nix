@@ -1,6 +1,7 @@
 { self, inputs, constants, ... }:
 {
   imports = [
+    ../modules/common.nix
     ../modules/nixpkgs.nix
     ../modules/darwin.nix
     inputs.nix-homebrew.darwinModules.nix-homebrew

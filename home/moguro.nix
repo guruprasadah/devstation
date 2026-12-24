@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.chromium = {
     enable = true;
@@ -7,6 +7,10 @@
       "nngceckbapebfimnlniiiahkandclblb"
     ];
   };
+
+  home.packages = [
+    pkgs.zoom-us
+  ];
 
   dconf = {
     enable = true;
