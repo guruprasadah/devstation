@@ -8,8 +8,9 @@
     ];
   };
 
-  home.packages = [
-    pkgs.zoom-us
+  home.packages = with pkgs; [
+    zoom-us
+    libreoffice
   ];
 
   xdg.mimeApps = {
