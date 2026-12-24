@@ -6,6 +6,7 @@
     ../modules/nixos.nix
     ../modules/nixos-desktop.nix
     ../modules/vaultwarden.nix
+    ../modules/home-assistant.nix
     ../hardware-configuration.nix
     inputs.sops-nix.nixosModules.sops
   ];
