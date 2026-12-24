@@ -7,8 +7,10 @@
     ../modules/nixos-desktop.nix
     ../modules/vaultwarden.nix
     ../modules/home-assistant.nix
+    ../modules/hermes-agent.nix
     ../hardware-configuration.nix
     inputs.sops-nix.nixosModules.sops
+    inputs.hermes-agent.nixosModules.default
   ];
 
   home-manager.useGlobalPkgs = true;
