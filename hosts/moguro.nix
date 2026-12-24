@@ -22,6 +22,16 @@
     ];
   };
 
+  home-manager.users."family" = {
+    imports = [
+      ../home/shared.nix
+      ../home/desktop.nix
+      ../home/moguro.nix
+      ../home/stylix.nix
+    ];
+  };
+
+
   system.configurationRevision =
     self.rev or self.dirtyRev or null;
   nixpkgs.hostPlatform = "x86_64-linux";
@@ -29,5 +39,10 @@
   networking.hostName = "moguro";
   system.stateVersion = "26.11";
 
-  
+  systemd.targets = {
+    sleep.enable = false;
+    suspend.enable = false;
+    hibernate.enable = false;
+    hybrid-sleep.enable = false;
+  };
 }

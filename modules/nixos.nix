@@ -45,5 +45,12 @@
     shell = pkgs.zsh;
   };
 
+  users.users."family" = {
+    description = "Family";
+    isNormalUser = true;
+    home = "/home/family";
+    extraGroups = [ "wheel" ];
+  };
+
   security.sudo.wheelNeedsPassword = true;
 }
