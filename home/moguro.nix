@@ -8,6 +8,19 @@
     ];
   };
 
+  xdg.desktopEntries."chromium-loopback" = {
+    name = "Chromium Loopback";
+    genericName = "Web Browser";
+    comment = "Chromium with system-wide echo cancellation disabled for Speaker to Mic";
+    exec = "${pkgs.chromium}/bin/chromium --disable-features=ChromeWideEchoCancellation %U";
+    icon = "chromium";
+    categories = [
+      "Network"
+      "WebBrowser"
+    ];
+    settings.StartupWMClass = "chromium-browser";
+  };
+
   home.packages = with pkgs; [
     zoom-us
     libreoffice

@@ -19,6 +19,28 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
+
+    extraConfig.pipewire."10-speaker-to-mic" = {
+      "context.modules" = [
+        {
+          name = "libpipewire-module-loopback";
+          args = {
+            "node.description" = "Speaker to Mic";
+            "audio.position" = [ "FL" "FR" ];
+            "capture.props" = {
+              "node.name" = "speaker_to_mic.capture";
+              "stream.capture.sink" = true;
+              "node.passive" = true;
+            };
+            "playback.props" = {
+              "node.name" = "speaker_to_mic";
+              "node.description" = "Speaker to Mic";
+              "media.class" = "Audio/Source";
+            };
+          };
+        }
+      ];
+    };
   };
 
   hardware.graphics.enable = true;

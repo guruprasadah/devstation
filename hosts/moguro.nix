@@ -5,6 +5,7 @@
     ../modules/nixpkgs.nix
     ../modules/nixos.nix
     ../modules/nixos-desktop.nix
+    ../modules/fonts.nix
     ../modules/vaultwarden.nix
     ../modules/home-assistant.nix
     ../modules/docker.nix
