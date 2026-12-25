@@ -11,6 +11,7 @@
   home.packages = with pkgs; [
     zoom-us
     libreoffice
+    obs-studio
   ];
 
   xdg.mimeApps = {
