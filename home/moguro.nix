@@ -25,6 +25,7 @@
     zoom-us
     libreoffice
     obs-studio
+    tenacity
   ];
 
   xdg.mimeApps = {
