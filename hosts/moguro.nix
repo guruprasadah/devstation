@@ -1,4 +1,4 @@
-{ self, inputs, constants, ... }:
+{ self, inputs, constants, config, ... }:
 {
   imports = [
     ../modules/common.nix
@@ -49,5 +49,79 @@
     suspend.enable = false;
     hibernate.enable = false;
     hybrid-sleep.enable = false;
+  };
+
+  fileSystems."/mnt/Fresh" = {
+    device = "/dev/disk/by-label/Fresh";
+    fsType = "ntfs3";
+    options = [
+      "defaults"
+      "x-systemd.automount"
+      "rw"
+      "uid=1001"
+      "gid=100"
+      "umask=0002"
+      "nofail"
+    ];
+  };
+
+  services.samba = {
+    enable = true;
+    openFirewall = true;
+
+    settings = {
+      global = {
+        workgroup = "WORKGROUP";
+        "server string" = "smbnix";
+        security = "user";
+        "map to guest" = "never";
+      };
+
+      public = {
+        path = "/mnt/Fresh";
+        browseable = "yes";
+        "guest ok" = "no";
+        "read only" = "no";
+        "valid users" = "family";
+        "force user" = "family";
+        "force group" = "users";
+        "create mask" = "0664";
+        "directory mask" = "0775";
+      };
+    };
+  };
+
+  sops.secrets."samba-password" = {
+    sopsFile = ../secrets/samba.yaml;
+    restartUnits = [ "samba-set-password.service" ];
+  };
+
+  systemd.services.samba-set-password = {
+    description = "Set Samba password for family user";
+    after = [ "samba-smbd.service" ];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      password=$(< ${config.sops.secrets."samba-password".path})
+      printf '%s\n%s\n' "$password" "$password" |
+        ${config.services.samba.package}/bin/smbpasswd -s -a family
+    '';
+  };
+
+  services.samba-wsdd = {
+    enable = true;
+    openFirewall = true;
+  };
+
+  services.avahi = {
+    enable = true;
+    openFirewall = true;
+    publish = {
+      enable = true;
+      userServices = true;
+    };
   };
 }
